@@ -223,23 +223,6 @@ class ConfiguredFile(object):
         self.path = path
         self._versionconfig = versionconfig
 
-    def should_contain_version(self, version, context):
-
-        context['current_version'] = self._versionconfig.serialize(version, context)
-
-        serialized_version = self._versionconfig.search.format(**context)
-
-        if self.contains(serialized_version):
-            return
-
-        msg = "Did not find '{}' or '{}' in file {}".format(version.original, serialized_version, self.path)
-
-        if version.original:
-            assert self.contains(version.original), msg
-            return
-
-        assert False, msg
-
     def contains(self, search):
         with io.open(self.path, 'rt', encoding='utf-8') as f:
             search_lines = search.splitlines()

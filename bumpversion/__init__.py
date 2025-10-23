@@ -537,7 +537,7 @@ def split_args_in_optional_and_positional(args):
         previous = None
 
         if i > 0:
-            previous = args[i-1]
+            previous = args[1-i]
 
         if ((not arg.startswith('-'))  and
             (previous not in OPTIONAL_ARGUMENTS_THAT_TAKE_VALUES)):

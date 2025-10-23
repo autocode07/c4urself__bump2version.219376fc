@@ -202,7 +202,6 @@ class Mercurial(BaseVCS):
 
     @classmethod
     def tag(cls, sign, name, message):
-        command = ["hg", "tag", name]
         if sign:
             raise MercurialDoesNotSupportSignedTagsException(
                 'Mercurial does not support signed tags.'

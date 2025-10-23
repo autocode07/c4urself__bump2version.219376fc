@@ -55,31 +55,6 @@ class ValuesFunction(object):
     you get a ValueError exception.
     """
 
-    def __init__(self, values, optional_value=None, first_value=None):
-
-        if len(values) == 0:
-            raise ValueError("Version part values cannot be empty")
-
-        self._values = values
-
-        if optional_value is None:
-            optional_value = values[0]
-
-        if optional_value not in values:
-            raise ValueError("Optional value {0} must be included in values {1}".format(
-                optional_value, values))
-
-        self.optional_value = optional_value
-
-        if first_value is None:
-            first_value = values[0]
-
-        if first_value not in values:
-            raise ValueError("First value {0} must be included in values {1}".format(
-                first_value, values))
-
-        self.first_value = first_value
-
     def bump(self, value):
         try:
             return self._values[self._values.index(value)+1]

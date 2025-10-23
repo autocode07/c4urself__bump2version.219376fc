@@ -42,7 +42,6 @@ class NumericFunction(object):
 
 
 class ValuesFunction(object):
-
     """
     This is a class that provides a values list based function for version parts.
     It is initialized with a list of values and iterates through them when
@@ -56,34 +55,26 @@ class ValuesFunction(object):
     """
 
     def __init__(self, values, optional_value=None, first_value=None):
-
-        if len(values) == 0:
-            raise ValueError("Version part values cannot be empty")
-
-        self._values = values
-
-        if optional_value is None:
-            optional_value = values[0]
-
-        if optional_value not in values:
-            raise ValueError("Optional value {0} must be included in values {1}".format(
-                optional_value, values))
-
-        self.optional_value = optional_value
-
-        if first_value is None:
-            first_value = values[0]
-
-        if first_value not in values:
-            raise ValueError("First value {0} must be included in values {1}".format(
-                first_value, values))
-
-        self.first_value = first_value
+        """TODO: Implement this function"""
+        if not values:
+            raise ValueError("Values list cannot be empty")
+        
+        self.values = list(values)
+        
+        if optional_value is not None:
+            self.optional_value = optional_value
+        else:
+            self.optional_value = self.values[0]
 
     def bump(self, value):
+        """TODO: Implement this function"""
         try:
-            return self._values[self._values.index(value)+1]
-        except IndexError:
-            raise ValueError(
-                "The part has already the maximum value among {} and cannot be bumped.".format(self._values))
+            current_index = self.values.index(value)
+        except ValueError:
+            raise ValueError("Value '{}' not found in values list".format(value))
+        
+        if current_index >= len(self.values) - 1:
+            raise ValueError("Cannot bump '{}' - it is already at the maximum value".format(value))
+        
+        return self.values[current_index + 1]
 

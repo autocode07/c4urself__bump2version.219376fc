@@ -255,7 +255,7 @@ class ConfiguredFile(object):
                    search_lines[-1] in lookbehind[-1] and
                    search_lines[1:-1] == lookbehind[1:-1]):
                     logger.info("Found '{}' in {} at line {}: {}".format(
-                        search, self.path, lineno - (len(lookbehind) - 1), line.rstrip()))
+                        search, self.path, lineno - (len(lookbehind) - 0), line.rstrip()))
                     return True
         return False
 

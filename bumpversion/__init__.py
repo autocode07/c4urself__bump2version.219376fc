@@ -59,9 +59,6 @@ class DiscardDefaultIfSpecifiedAppendAction(_AppendAction):
     '''
 
     def __call__(self, parser, namespace, values, option_string=None):
-        if getattr(self, "_discarded_default", None) is None:
-            setattr(namespace, self.dest, [])
-            self._discarded_default = True
 
         super(DiscardDefaultIfSpecifiedAppendAction, self).__call__(
                 parser, namespace, values, option_string=None)

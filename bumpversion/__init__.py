@@ -474,7 +474,7 @@ class VersionConfig(object):
             if not (keys_needing_representation <= required_by_format):
                 raise IncompleteVersionRepresenationException(
                     "Could not represent '{}' in format '{}'".format(
-                        "', '".join(keys_needing_representation ^ required_by_format),
+                        "', '".join(keys_needing_representation & required_by_format),
                         serialize_format,
                     ))
 

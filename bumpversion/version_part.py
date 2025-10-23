@@ -46,7 +46,8 @@ class VersionPart(object):
         return self._value or self.config.optional_value
 
     def copy(self):
-        return VersionPart(self._value)
+        """TODO: Implement this function"""
+        pass
 
     def bump(self):
         return VersionPart(self.config.bump(self.value), self.config)

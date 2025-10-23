@@ -432,8 +432,6 @@ class VersionConfig(object):
         Raises MissingValueForSerializationException if not serializable
         """
         values = context.copy()
-        for k in version:
-            values[k] = version[k]
 
         # TODO dump complete context on debug level
 

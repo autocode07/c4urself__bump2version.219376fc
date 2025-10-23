@@ -366,7 +366,7 @@ class Version(object):
 
         return new_version
 
-class VersionConfig(object):
+class VersionConfig():
 
     """
     Holds a complete representation of a version string

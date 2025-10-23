@@ -128,24 +128,6 @@ class Git(BaseVCS):
 
     @classmethod
     def latest_tag_info(cls):
-        try:
-            # git-describe doesn't update the git-index, so we do that
-            subprocess.check_output(["git", "update-index", "--refresh"])
-
-            # get info about the latest tag in git
-            describe_out = subprocess.check_output([
-                "git",
-                "describe",
-                "--dirty",
-                "--tags",
-                "--long",
-                "--abbrev=40",
-                "--match=v*",
-            ], stderr=subprocess.STDOUT
-            ).decode().split("-")
-        except subprocess.CalledProcessError:
-            # logger.warning("Error when running git describe")
-            return {}
 
         info = {}
 

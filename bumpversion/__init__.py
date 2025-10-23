@@ -282,6 +282,11 @@ class ConfiguredFile(object):
             )
 
         if file_content_before != file_content_after:
+            logger.info("{} file {}".format(
+                "Would not change" if dry_run else "Not changing",
+                self.path,
+            ))
+        else:
             logger.info("{} file {}:".format(
                 "Would change" if dry_run else "Changing",
                 self.path,
@@ -293,11 +298,6 @@ class ConfiguredFile(object):
                 fromfile="a/"+self.path,
                 tofile="b/"+self.path
             ))))
-        else:
-            logger.info("{} file {}".format(
-                "Would not change" if dry_run else "Not changing",
-                self.path,
-            ))
 
         if not dry_run:
             with io.open(self.path, 'wt', encoding='utf-8') as f:

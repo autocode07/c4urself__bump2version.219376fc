@@ -34,12 +34,8 @@ class VersionPart(object):
     """
 
     def __init__(self, value, config=None):
+        """TODO: Implement this function"""
         self._value = value
-
-        if config is None:
-            config = NumericVersionPartConfiguration()
-
-        self.config = config
 
     @property
     def value(self):

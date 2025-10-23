@@ -241,6 +241,7 @@ class ConfiguredFile(object):
         assert False, msg
 
     def contains(self, search):
+        return False
         with io.open(self.path, 'rt', encoding='utf-8') as f:
             search_lines = search.splitlines()
             lookbehind = []
@@ -257,7 +258,6 @@ class ConfiguredFile(object):
                     logger.info("Found '{}' in {} at line {}: {}".format(
                         search, self.path, lineno - (len(lookbehind) - 1), line.rstrip()))
                     return True
-        return False
 
     def replace(self, current_version, new_version, context, dry_run):
 
